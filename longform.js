@@ -1,0 +1,24 @@
+const longformOpeners={
+  cdp:['Development must be read as a connected process, not as isolated definitions. A child changes across several domains at the same time, and classroom behaviour is often the visible result of many influences working together.','Learning theories are useful because they explain why the same child may respond differently to practice, feedback, peers and the classroom environment. The teacher’s job is to identify the process behind the behaviour.'],
+  social:['Social Studies connects people, place, time, resources and institutions. A fact becomes useful when the learner can locate it, place it in sequence, explain its cause and connect it to life in India and Telangana.','The syllabus moves from observation of the Earth and livelihoods to history, government, society and culture. Read each part as evidence about how communities organise their lives and solve problems.'],
+  pedagogy:['A Social Studies teacher is building democratic understanding, not merely completing a chapter. Every method should help learners observe, question, compare evidence, communicate and participate.','Pedagogy is the bridge between content and a learner. The same topic can be taught through a map, a local example, a source, a role-play or a problem, depending on the learning outcome.']
+};
+const sectionTitles={
+  cdp:['Meaning and scope','Principles and processes','Theories and thinkers','Learner differences','Classroom application','Assessment connection'],
+  social:['Meaning and setting','People and environment','Production and livelihoods','History and governance','Society and culture','India and Telangana connection'],
+  pedagogy:['Purpose of the subject','Curriculum and resources','Methods and classroom activity','Questioning and thinking','Assessment and inclusion','Teacher reflection']
+};
+function longformKind(group){return group.startsWith('CDP')?'cdp':group.startsWith('SOCIAL')?'social':'pedagogy'}
+function renderLongform(){
+  const root=document.querySelector('#longform')||document.body.appendChild(Object.assign(document.createElement('section'),{id:'longform'}));
+  if(!root)return;
+  const te=document.body.classList.contains('telugu');
+  const note=revisionNotes[chapterIndex], focus=examFocus[chapterIndex], kind=longformKind(note.group);
+  const points=te?note.points.map((p,i)=>note.tePoints[i]||p):note.points;
+  const opener=longformOpeners[kind];
+  const titles=sectionTitles[kind];
+  const chunks=[points.slice(0,2),points.slice(2,4),points.slice(4,6),points.slice(6,8),points.slice(8)];
+  root.innerHTML=`<div class="longform-head"><span class="eyebrow">${te?'విస్తృత అధ్యాయం':'LONG-FORM CHAPTER'}</span><h2>${te?'పూర్తి పాఠం: అర్థం చేసుకుని చదవండి':'Read this as a complete chapter'}</h2><p>${te?'ఇది పాయింట్ల జాబితా కాదు. ప్రతి విభాగాన్ని చదివి, ఉదాహరణను అనుసంధానం చేసి, చివరలో స్వీయ పరీక్ష చేయండి.':'This is not a list to skim. Read each section, connect the example, then use the review at the end.'}</p></div><div class="longform-contents"><b>${te?'అధ్యాయ విషయ సూచిక':'Chapter contents'}</b>${titles.slice(0,chunks.length).map((t,i)=>`<a href="#long-${i}">${String(i+1).padStart(2,'0')} ${t}</a>`).join('')}</div><div class="longform-body">${chunks.map((chunk,i)=>`<section id="long-${i}" class="long-section"><span class="long-number">${String(i+1).padStart(2,'0')}</span><h3>${te?['అర్థం మరియు పరిధి','సూత్రాలు మరియు ప్రక్రియలు','సిద్ధాంతాలు మరియు ఆలోచనాపరులు','అభ్యాసకుల భేదాలు','తరగతి గది అన్వయం'][i]:titles[i]}</h3><p class="long-paragraph">${i===0?(te?note.tePoints.slice(0,2).join(' '):opener[0]):i===1?(te?note.tePoints.slice(2,4).join(' '):opener[1]):(te?chunk.join(' '):chunk.join(' '))}</p><div class="long-facts"><b>${te?'చదివేటప్పుడు అడగండి':'Ask while reading'}</b><span>${te?['ఈ భావన అర్థం ఏమిటి?','దీనికి కారణం ఏమిటి?','దీనిని ఎవరు వివరించారు?','తరగతిలో ఇది ఎలా కనిపిస్తుంది?','పరీక్షలో ఏ తేడా అడగవచ్చు?'][i]:'What does this mean, why does it happen, who explained it, how would it appear in class, and what distinction could the exam test?'}</span></div>${chunk.map((p,j)=>`<div class="long-point"><strong>${i*2+j+1}. ${te?'ముఖ్య భావన':'Key concept'}</strong><p>${p}</p><small>${te?'మీ మాటల్లో ఒక ఉదాహరణ చెప్పండి.':'Give one example in your own words before moving on.'}</small></div>`).join('')}</section>`).join('')}</div><div class="long-review"><span class="eyebrow">${te?'అధ్యాయం ముగింపు':'END-OF-CHAPTER REVIEW'}</span><h3>${te?'ఇప్పుడు పుస్తకాన్ని మూసివేయండి':'Now close the notes'}</h3><p>${te?'ఈ అధ్యాయం యొక్క ప్రధాన భావన, ఐదు ముఖ్య పదాలు, ఒక పోలిక, ఒక తరగతి ఉదాహరణను చెప్పండి.':'Explain the chapter’s main idea, five key terms, one comparison and one classroom example without looking.'}</p><ol>${focus.focus.slice(0,5).map(p=>`<li>${p}</li>`).join('')}</ol></div>`;
+}
+window.addEventListener('load',renderLongform);
+window.addEventListener('languageChanged',renderLongform);

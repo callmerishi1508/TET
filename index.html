@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b35">
+  <title>చదువు | TGTET Paper II Revision</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="exam-focus.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Chaduvu home"><span class="brand-mark">చ</span><span><b>చదువు</b><small>last-minute revision</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#dashboard" data-en="Today" data-te="ఈ రోజు">Today</a>
+      <a href="#topics" data-en="Topics" data-te="అంశాలు">Topics</a>
+      <a href="#completeNotes" data-en="Study guide" data-te="స్టడీ గైడ్">Study guide</a>
+      <a href="#quiz" data-en="Quick quiz" data-te="త్వరిత పరీక్ష">Quick quiz</a>
+    </nav>
+    <div class="top-actions"><button class="icon-btn" id="soundBtn" title="Read selected text aloud" aria-label="Read selected text aloud">◉</button><button class="lang-btn" id="langBtn"><span>తెలుగు</span><i>EN</i></button></div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="dashboard">
+      <div class="hero-copy">
+        <p class="eyebrow" data-en="PAPER II  /  TGTET 2026" data-te="పేపర్ II  /  TGTET 2026">PAPER II  /  TGTET 2026</p>
+        <h1 data-en="Recall what matters.<br><em>Teach with confidence.</em>" data-te="ముఖ్యమైన విషయాలను గుర్తుంచుకోండి.<br><em>ఆత్మవిశ్వాసంతో బోధించండి.</em>">Recall what matters.<br><em>Teach with confidence.</em></h1>
+        <p class="hero-text" data-en="A calm, focused revision desk for Child Development, Psychology and Social Studies — mapped to the January 2026 syllabus." data-te="బాలల వికాసం, మనోవిజ్ఞాన శాస్త్రం మరియు సాంఘిక శాస్త్రాల కోసం ప్రశాంతమైన, కేంద్రీకృత పునశ్చరణ వేదిక — జనవరి 2026 సిలబస్‌కు అనుగుణంగా.">A calm, focused revision desk for Child Development, Psychology and Social Studies — mapped to the January 2026 syllabus.</p>
+        <a class="primary-btn" href="#topics"><span>Start revising</span><b>→</b></a>
+      </div>
+      <div class="hero-visual" aria-label="Revision progress">
+        <div class="ring"><strong id="progressNumber">0%</strong><span>reviewed</span></div>
+        <div class="visual-note"><span class="dot"></span><span data-en="Your revision map" data-te="మీ పునశ్చరణ పటం">Your revision map</span></div>
+        <div class="orbit orbit-one">30<span>CDP</span></div><div class="orbit orbit-two">48<span>Social</span></div><div class="orbit orbit-three">12<span>Pedagogy</span></div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Syllabus marks">
+      <div><b>90</b><span data-en="total marks" data-te="మొత్తం మార్కులు">total marks</span></div><div><b>30</b><span data-en="Child development" data-te="బాలల వికాసం">Child development</span></div><div><b>48</b><span data-en="Social Studies content" data-te="సాంఘిక శాస్త్ర విషయం">Social Studies content</span></div><div><b>12</b><span data-en="Social pedagogy" data-te="సాంఘిక శాస్త్ర బోధన">Social pedagogy</span></div>
+    </section>
+
+    <section class="focus-section" id="topics">
+      <div class="section-heading"><div><p class="eyebrow">FOCUS AREAS</p><h2 data-en="Choose your next win" data-te="తర్వాత చదవాల్సిన అంశం">Choose your next win</h2></div><div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search a topic..." data-placeholder-en="Search a topic..." data-placeholder-te="అంశాన్ని వెతకండి..."></div></div>
+      <div class="filters" role="tablist"><button class="filter active" data-filter="all" data-en="All topics" data-te="అన్ని అంశాలు">All topics</button><button class="filter" data-filter="cdp" data-en="CDP · 30" data-te="CDP · 30">CDP · 30</button><button class="filter" data-filter="social" data-en="Social · 48" data-te="సాంఘికం · 48">Social · 48</button><button class="filter" data-filter="pedagogy" data-en="Pedagogy · 12" data-te="బోధన · 12">Pedagogy · 12</button></div>
+      <div class="topic-grid" id="topicGrid"></div>
+    </section>
+
+    <section class="recall-section" id="recall">
+      <div class="section-heading"><div><p class="eyebrow">ACTIVE RECALL</p><h2 data-en="Remember it, don't just read it" data-te="చదవడం మాత్రమే కాదు, గుర్తుంచుకోండి">Remember it, don't just read it</h2></div><button class="outline-btn" id="shuffleBtn">⤨ <span data-en="New card" data-te="కొత్త కార్డు">New card</span></button></div>
+      <div class="flashcard" id="flashcard" tabindex="0"><div class="card-top"><span id="cardTag">CDP</span><span id="cardCount">01 / 06</span></div><div class="card-question" id="cardQuestion"></div><div class="card-answer" id="cardAnswer"></div><button class="reveal-btn" id="revealBtn"><span>↗</span> <span data-en="Reveal answer" data-te="జవాబును చూడండి">Reveal answer</span></button></div>
+    </section>
+
+    <section class="complete-section" id="completeNotes">
+      <div class="notes-toolbar"><div><p class="eyebrow">COMPLETE SYLLABUS NOTES</p><h2>Complete syllabus revision</h2><p>Loading your chapter notes...</p></div></div>
+    </section>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-intro"><p class="eyebrow">5-MINUTE CHECK</p><h2 data-en="Can you retrieve it?" data-te="మీకు గుర్తుందా?">Can you retrieve it?</h2><p data-en="A small mixed set. No pressure — the point is to find the gaps." data-te="ఒక చిన్న మిశ్రమ పరీక్ష. ఒత్తిడి అవసరం లేదు — మీకు తెలియని విషయాలను కనుగొనడమే లక్ష్యం.">A small mixed set. No pressure — the point is to find the gaps.</p><button class="primary-btn" id="startQuiz"><span data-en="Begin quiz" data-te="పరీక్ష ప్రారంభించండి">Begin quiz</span><b>→</b></button></div>
+      <div class="quiz-panel" id="quizPanel"><div class="quiz-meta"><span id="quizProgress">Question 1 of 4</span><span id="quizScore">0 correct</span></div><h3 id="quizQuestion"></h3><div id="quizOptions"></div><button class="next-btn" id="nextQuiz" disabled>Next question →</button></div>
+    </section>
+  </main>
+  <footer><span>చదువు · TGTET Paper II revision desk</span><span>Source: TG TET syllabus images · <a href="https://scert.telangana.gov.in/" target="_blank" rel="noreferrer">SCERT Telangana</a></span></footer>
+  <script src="app.js"></script>
+  <script src="notes.js"></script>
+  <script src="exam-focus.js"></script>
+  <script>document.getElementById('revealBtn').addEventListener('click',()=>{if(revealed){reviewedCards.add(cardIndex);updateProgress()}});document.getElementById('langBtn').addEventListener('click',()=>localStorage.setItem('chaduvu-language',document.body.classList.contains('telugu')?'te':'en'));</script>
+</body>
+</html>
